@@ -57,11 +57,18 @@ func TestCreateProject(t *testing.T) {
 	assertFileContent(t, filepath.Join(backend, "scripts", "sql", "table_init.sql"), "BIGSERIAL")
 	assertNoContent(t, filepath.Join(backend, "scripts", "sql"), "ENGINE=InnoDB")
 
-	// 依赖 pin 到 golib v1.33.0（gincontext 身份 getter + gcontext 包注释）。
-	assertFileContent(t, filepath.Join(backend, "apps", "demo", "go.mod"), "github.com/morehao/golib v1.33.0")
+	// 依赖 pin 到 golib v1.43.7（filestore 三表/上传任务 + ginupload v1.43.7 路由）。
+	assertFileContent(t, filepath.Join(backend, "apps", "demo", "go.mod"), "github.com/morehao/golib v1.43.7")
 	assertFileContent(t, filepath.Join(backend, "apps", "demo", "go.sum"),
-		"github.com/morehao/golib v1.33.0 h1:JGNNdOxDL2q8Y2S0RHIKGBKZE1aXHVdFLvztt5FU3v4=")
-	assertFileContent(t, filepath.Join(backend, "pkg", "go.mod"), "github.com/morehao/golib v1.33.0")
+		"github.com/morehao/golib v1.43.7 h1:zdILAMhYHBIXTQ0L4isyu/L2wnX9HNDvJIc+ejaZfjs=")
+	assertFileContent(t, filepath.Join(backend, "pkg", "go.mod"), "github.com/morehao/golib v1.43.7")
+	// 模板使用 golib v1.43.7 的 filestore.Default()，并声明三张 AutoMigrate 表。
+	assertFileContent(t, filepath.Join(backend, "apps", "demo", "internal", "router", "router.go"),
+		"ginupload.Register(v1RouterGroup, filestore.Default())")
+	assertFileContent(t, filepath.Join(root, "backend", "scripts", "sql", "table_init.sql"),
+		"core_file_blob、core_file、core_file_upload")
+	// golib v1.34.7 起已删除 biz/testkit，模板生成的测试基建需自包含。
+	assertNoContent(t, root, "golib/biz/testkit")
 	assertNoFile(t, root, "go.work.tmpl")
 	assertNoFile(t, root, "go.mod.tmpl")
 	assertNoFile(t, root, "go.work.sum.tmpl")

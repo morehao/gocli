@@ -13,7 +13,7 @@ const ArkTemplateModule = "github.com/morehao/go-ark-template"
 
 // GenerateRootModule 在 absRoot 生成根 go.mod，module 为 modulePath。
 func GenerateRootModule(absRoot, modulePath string) error {
-	content, err := modfile.Parse("go.mod", []byte("module "+modulePath+"\n\ngo 1.26.1\n"), nil)
+	content, err := modfile.Parse("go.mod", []byte("module "+modulePath+"\n\ngo 1.27.0\n"), nil)
 	if err != nil {
 		return fmt.Errorf("parse root go.mod fail: %w", err)
 	}
@@ -34,7 +34,7 @@ func GenerateRootREADME(absRoot, projectName string) error {
 // backend/ 本身是含 go.work 的嵌套 workspace、无 go.mod，Go 不允许 go.work use 一个 workspace 目录）。
 // 即时可用的模块是 ./backend/apps/demo 与 ./backend/pkg；后续 create app 会向本根 go.work 追加 ./backend/apps/<X>。
 func GenerateRootWorkspace(absRoot string) error {
-	content := "go 1.26.1\n\nuse (\n\t./backend/apps/demo\n\t./backend/pkg\n)\n"
+	content := "go 1.27.0\n\nuse (\n\t./backend/apps/demo\n\t./backend/pkg\n)\n"
 	return os.WriteFile(filepath.Join(absRoot, "go.work"), []byte(content), 0o644)
 }
 
