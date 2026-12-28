@@ -10,7 +10,7 @@
 -- 所以 model.TableNameUser 是**不带引号**的逻辑表名，传给 gormdao.NewDao 即可，
 -- 生成的 SQL 形如 SELECT count(*) FROM "user" WHERE "user"."deleted_at" IS NULL。
 --
--- 其余表（core_file、core_file_upload）由 golib/filestore 在应用启动时 AutoMigrate 创建。
+-- 其余表（core_file_blob、core_file、core_file_upload）由 golib/filestore 在应用启动时 AutoMigrate 创建。
 --
 -- 字段注释规范（见 docs/agents/backend-conventions.md）：每个字段都必须有行内 `--` 注释，
 -- 并在建表后用 `COMMENT ON COLUMN` 把同一份说明写入库元数据（psql 里 \d+ 表名 可见）。
